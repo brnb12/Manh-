@@ -1,0 +1,105 @@
+ATUALIZAÇÃO (objetivos e moradores)
+  - Corrigido: "Ouvir o riacho" não esconde mais "Soltar uma folha" na ponte (a ação do objetivo tem prioridade).
+  - Setas douradas 3D sobre cada alvo (mapa, ponte, flores, árvore gigante, clareira, baú) + seta e distância na tela + dica no cartão de objetivos.
+  - Após o 5º objetivo, um baú com laço cai do céu com a carta (texto em carta.js, para você escrever depois).
+  - moradores.js (novo): o homem e o bebê viraram bonequinhos estilizados (sem rosto realista) que andam pela casa,
+    abrem portas, desviam dos móveis (navegação pela grade dos colisores reais), acenam e conversam ao chegar perto.
+    A cama e o berço ficaram arrumados.
+
+REFORMULAÇÃO VISUAL "LIVRO ILUSTRADO" (3D cartoon, fofa e aconchegante)
+  Só visual: mundo, coordenadas, colisões, câmera, controles, áudio, eventos e sistemas foram mantidos.
+  cartoon.js (novo, carrega logo após o three.min.js): gradação de cor global nos shaders (comprime saturações
+    agressivas, levanta sombras, aquece levemente superfícies) -> paleta harmoniosa em TODO o mundo, sem custo de geometria.
+  modelos.js: árvores com copas volumosas de "nuvens de folhas" (folhosas) e abetos em camadas arredondadas, troncos grossos
+    com raízes rechonchudas e casca quente; cervo, corça, raposa, coelho e pássaros com cabeças maiores, olhos grandes e brilhantes,
+    pelagem lisa em tons suaves; homem e bebê com cabeça maior, pele rosada, cabelo e tecidos em tons suaves.
+  bosque.js: verdes mais claros e vivos, flores mais coloridas, cogumelos terracota/creme, pedras e musgo mais suaves.
+  game.js: céu nublado difuso azul-acinzentado, névoa mais leve, luz externa fria e interna mais quente,
+    madeira, caminho, água, grama, samambaias e poças em cores suaves, chuva mais delicada.
+  Árvores: o tronco e a copa ocupam o mesmo espaço de antes (mesmas posições/escala/colisão por instância).
+  Limites (honestos): nenhum teste visual foi feito (sem prints, sem GPU); só verificação de sintaxe, montagem das geometrias
+    e execução de 120 quadros com renderizador simulado. Pode precisar de ajuste fino de cor/tamanho ao abrir no navegador.
+    Móveis e objetos da casa/quintal receberam a nova paleta e a gradação global; a modelagem deles já tinha quinas arredondadas
+    e não foi redesenhada peça a peça.
+
+MANHÃ DE CHUVA — reformulação de arte, cenário, personagens e desempenho
+=======================================================================
+Abrir: dois cliques em index.html (offline; Three.js r128 está em vendor/).
+Manha_de_Chuva.html é a mesma versão em um único arquivo.
+
+Arquivos
+  index.html     página (ordem dos scripts importa)
+  style.css      interface
+  vendor/three.min.js   Three.js r128 (MIT)
+  modelos.js     modelagem procedural: homem, bebê, árvores, animais, pássaros
+  otimizar.js    OPT: fusão de malhas estáticas, culling por instância/grupo, atualização com
+                 orçamento de tempo, aquecimento de shaders, modo de luz
+  bosque.js      MX: texturas do chão, vegetação em camadas, flores, cogumelos, pedras com musgo,
+                 galhos sobre o caminho, cipós, raízes, margem do riacho, névoa instanciada,
+                 raios de luz, chuva distante, cogumelos que brilham
+  locais.js      LCS: clareira escondida, cachoeira pequena, banco/recanto, passagem de galhos,
+                 árvore gigante com oco, ninhos, tronco oco, FADA, borboletas, vagalumes,
+                 câmera cinematográfica (zoom suave ao descobrir lugares), som de água
+  casa2.js       CS: telhado envelhecido com calhas e pingos, cortinas animadas no shader,
+                 BANHEIRO novo, alpendre (banco, vasos, lampiões, capacho, lenha, trepadeiras),
+                 raios de luz pelas janelas
+  missao.js      MS: os 5 objetivos, mapa de papel, buquê, caixa que cai do céu e leitura da carta
+  carta.js       O TEXTO DA CARTA (é o único arquivo que você precisa editar, ver abaixo)
+  game.js        jogo (casa, bosque, clima, eventos, áudio, controles, qualidade)
+
+PRESENTE: OBJETIVOS, MAPA E CARTA
+  Cinco objetivos, em ordem, com um cartão discreto no canto da tela (toque nele ou no botão Mapa, ou aperte M, para abrir o mapa):
+    1. Pegar o mapa no aparador da entrada de casa
+    2. Soltar uma folha no riacho, de cima da ponte
+    3. Colher 3 flores do bosque (brilham de leve; formam um buquê que aparece na mão)
+    4. Descobrir o segredo da árvore gigante (tocar nela ou espiar o oco)
+    5. Levar o buquê à clareira escondida e deixá-lo no chão
+  Ao deixar o buquê, uma caixa de madeira com laço de fita cai do céu (feixe de luz, impacto, respingos).
+  Ela abre a caixa e lê a carta. A caixa continua lá para reler.
+  Um feixe de luz dourado mostra para onde ir. O progresso fica salvo no navegador
+  (se ela recarregar a página, continua de onde parou). Para recomeçar do zero: abra index.html?novo
+  PARA ESCREVER A CARTA: abra carta.js num editor de texto, troque o texto entre aspas, salve.
+  No Manha_de_Chuva.html (arquivo único) o mesmo texto fica logo depois de "const CARTA=".
+  Ou me mande a carta que eu coloco e refaço os dois arquivos.
+
+Qualidade
+  Automática: celular = baixa, PC com até 4 núcleos = média, demais = alta.
+  Forçar: index.html?q=0 (baixa), ?q=1 (média), ?q=2 (alta). Também há seletor na tela inicial
+  (fica salvo no navegador). A resolução se ajusta sozinha se o jogo ficar pesado.
+
+O que mudou
+  Identidade visual: verdes profundos, musgo, madeira envelhecida, bege/creme e pouco dourado.
+  Bosque: três camadas (primeiro plano com samambaias, flores e raízes; plano médio com árvores
+    antigas e pedras com musgo; fundo com árvores sobrepostas e névoa), cipós pendurados, grupos de
+    flores, cogumelos, poças, folhas e galhos caídos. O caminho foi integrado ao terreno (borda
+    irregular, musgo e folhas, sem faixa reta).
+  Lugares: clareira escondida, ponte e riacho refeitos, cachoeira pequena, árvore gigante com raízes
+    e oco, passagem sob galhos, recanto com banco, ninhos, tronco oco, lampião.
+  Fada: aparece de vez em quando e de forma imprevisível (nunca é obrigatória). Voa, pousa, observa
+    o jogador, recua quando você se aproxima e some atrás das árvores, deixando partículas de luz.
+    Flores próximas reagem à passagem dela.
+  Magia sutil: vagalumes, cogumelos que brilham, borboletas, gotas de chuva brilhantes, rastro que se apaga.
+  Casa: banheiro novo, alpendre/varanda completos, telhado com calhas e gotas, cortinas animadas
+    (shader, sem física), tapetes, mantas, almofadas, toalhas, objetos naturais.
+  Atmosfera: raios de luz, névoa em camadas, luz quente interna contra luz fria externa, vento e chuva variáveis.
+  Câmera: FOV mais cinematográfico, suavização, balanço de passos discreto, zoom leve em descobertas.
+  Mantidos: movimento, colisões, controles PC/celular, interações, áudio, chuva, eventos aleatórios.
+  Corrigido (bug do original): a porta do quarto era bloqueada pelo colisor da cadeira de balanço.
+
+Desempenho (ver tabela no relatório final; medido em Chromium com renderização por software)
+  Triângulos por quadro cerca de 3 a 5 vezes menores que o original, mesmo com muito mais conteúdo;
+  tempo por quadro 30 a 45% menor na mesma máquina. Técnicas: InstancedMesh, fusão de geometrias,
+  culling por distância e por instância, animação de vento/cortina/borboletas/névoa no shader (GPU),
+  partículas em pool, poças fundidas, luzes reais limitadas, sombras limitadas, aquecimento de shaders
+  atrás do botão de início, resolução dinâmica.
+
+Limites (honestos)
+  - Todos os testes foram feitos em Chromium sem GPU (SwiftShader). Os tempos servem só para comparar
+    antes e depois. NÃO houve medição em GPU real, nem em Android/iOS. Se ficar pesado, use ?q=0.
+  - A fada, as plantas e os personagens são procedurais (código), sem modelos feitos por artista.
+  - Chamadas de desenho em áreas densas ainda ficam entre 250 e 330 (o original: 330 a 570 nas áreas
+    internas); texturas e programas de shader aumentaram (programas 52 -> 89) por causa dos efeitos novos.
+  - Os objetivos, o mapa e a queda da caixa foram testados de ponta a ponta em PC e em tela de celular (simulada),
+    mas só em Chromium por software. O som dos acordes e da queda foi verificado só por código, não por audição.
+  - Sem animação de esqueleto nos personagens (respiração é por deformação simples).
+  - O som da cachoeira e da fada foi implementado, mas só pôde ser verificado por código, não por audição.
